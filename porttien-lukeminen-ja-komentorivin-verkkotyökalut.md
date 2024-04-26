@@ -62,7 +62,7 @@ over a maximum of 30 hops:
 
 Taulukosta nähdään, että liikenne menee omalta reitittimeltä eli oletusyhdyskäytävältä (`192.168.231.1`) toiselle intranet-osoitteella varustetulle reitittimelle `192.168.66.1`ja sieltä operaattorin (DNA) reitittimelle. Reitittimet, joiden nimessä on `ficix.fi`ovat eri operaattoreiden verkkoja yhdistäviä reitittimiä. FICIX on lyhenne sanoista **Finnish Commercial Internet Exchange**
 
-Jos reititinselvitys katkeaa heti alkuunsa, vika on lähimmässä reitittimessä tai koneen IP-asetuksissa. Omat asetukset tarkistetaan `ipconfig`-komennolla. Jos reitittimen IP-osoite (default gateway) on oikein, selvitetään onko se käynnissä ja verkossa.Sen voi tehdä esim. PING-komennolla. Jos kaapeli on irti tai reititin ei ile päällä sen ;AC-osoitetta ei löydy ARP-välimuistista. ASian voi tarkistaa `arp -a`-komennolla:
+Jos reititinselvitys katkeaa heti alkuunsa, vika on lähimmässä reitittimessä tai koneen IP-asetuksissa. Omat asetukset tarkistetaan `ipconfig`-komennolla. Jos reitittimen IP-osoite (default gateway) on oikein, selvitetään onko se käynnissä ja verkossa.Sen voi tehdä esim. PING-komennolla. Jos kaapeli on irti tai reititin ei ile päällä sen ;AC-osoitetta ei löydy ARP-välimuistista. ASian voi tarkistaa `arp -a`-komennolla. Se antaa seuraavan taulukon:
 
 ```
 Interface: 192.168.231.107 --- 0xd
@@ -79,3 +79,16 @@ Interface: 192.168.231.107 --- 0xd
   192.168.231.110       84-a9-3e-8c-24-70     dynamic
 ```
 
+Taulukosta nähdään, että `192.168.231.1`on ilmoittanut MAC-osoitteekseen `c8-cb-b8-de-6b-00`, joten kaapeli on kiinni ja laitteen virrat ovat päällä.
+
+Virhe voi olla koneen reititystaulussa. sen sisältö selvitetään seuraavaksi `route print`-komennolla, joka antaa seuraavan vastauksen:
+
+```
+IPv4 Route Table
+===========================================================================
+Active Routes:
+Network Destination        Netmask          Gateway       Interface  Metric
+          0.0.0.0          0.0.0.0    192.168.231.1  192.168.231.107     25
+```
+
+Reititystaulun ensimmäinen rivi kertoo, että kaikkien listaamattomien verkkojen liikenne ohjataan reitittimen `192.168.231.1` kautta ja että verkkokortille `192.168.231.100` on siihen suhteellisen nopea yhteys (metric 25). Tämä ns. kustannus (Metric) vaihtelee eri käyttöjärjestelmissä. Nykyisessä Windowsin reititystaulussa suuremmat numerot tarjoittavat parempaa nopeutta. Monissa muissa järjestelmissä pieni numero merkitsee nopeampaa yhteyttä ja 255 tarkoittaa saavuttamatonta verkkoa eli katkennutta yhteyttä.
