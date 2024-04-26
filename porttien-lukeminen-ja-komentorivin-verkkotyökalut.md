@@ -63,3 +63,19 @@ over a maximum of 30 hops:
 Taulukosta nähdään, että liikenne menee omalta reitittimeltä eli oletusyhdyskäytävältä (`192.168.231.1`) toiselle intranet-osoitteella varustetulle reitittimelle `192.168.66.1`ja sieltä operaattorin (DNA) reitittimelle. Reitittimet, joiden nimessä on `ficix.fi`ovat eri operaattoreiden verkkoja yhdistäviä reitittimiä. FICIX on lyhenne sanoista **Finnish Commercial Internet Exchange**
 
 Jos reititinselvitys katkeaa heti alkuunsa, vika on lähimmässä reitittimessä tai koneen IP-asetuksissa. Omat asetukset tarkistetaan `ipconfig`-komennolla. Jos reitittimen IP-osoite (default gateway) on oikein, selvitetään onko se käynnissä ja verkossa.Sen voi tehdä esim. PING-komennolla. Jos kaapeli on irti tai reititin ei ile päällä sen ;AC-osoitetta ei löydy ARP-välimuistista. ASian voi tarkistaa `arp -a`-komennolla:
+
+```
+Interface: 192.168.231.107 --- 0xd
+  Internet Address      Physical Address      Type
+  192.168.231.1         c8-cb-b8-de-6b-00     dynamic
+  192.168.231.100       9c-7b-ef-43-c9-13     dynamic
+  192.168.231.102       84-a9-3e-8c-24-89     dynamic
+  192.168.231.103       84-a9-3e-8c-24-c1     dynamic
+  192.168.231.104       84-a9-3e-8c-24-92     dynamic
+  192.168.231.105       84-a9-3e-8c-24-9b     dynamic
+  192.168.231.106       84-a9-3e-8c-21-16     dynamic
+  192.168.231.108       84-a9-3e-8c-24-26     dynamic
+  192.168.231.109       84-a9-3e-8c-1f-61     dynamic
+  192.168.231.110       84-a9-3e-8c-24-70     dynamic
+```
+
