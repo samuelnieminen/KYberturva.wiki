@@ -59,3 +59,5 @@ over a maximum of 30 hops:
   5     5 ms     4 ms     4 ms  dna.ficix1.ficix.fi [193.110.226.20]
   6     7 ms     6 ms     7 ms  hetzner.ficix1.ficix.fi [193.110.226.44]
 ```
+
+Taulukosta nähdään, että liikenne menee omalta reitittimeltä eli oletusyhdyskäytävältä (`192.168.231.1`) toiselle intranet-osoitteella varustetulle reitittimelle `192.168.66.1`ja sieltä operaattorin (DNA) reitittimelle. Reitittimet, joiden nimessä on `ficix.fi`ovat eri operaattoreiden verkkoja yhdistäviä reitittimiä. FICIX on lyhenne sanoista **Finish Comercial Internet Exchange**
