@@ -43,3 +43,18 @@ Aliases:  www.raseko.fi
 
 Vastaus saatiin oman nimipalvelimen välimuistista (non-autrhoritative asnwer). Vastauksesta selviää, että palvelimen todellinen nimi on`fi-rantala.seravo.com` ja että sillä on 2 IPv6-osoitetta ja 2 IPv4-osoitetta
 
+## Reititysongelmien selvittäminen
+Jos nimenselvityksessä ei ole ongelmia, lähdetään selvittämään, miksi yhteyttä ei voida muodostaa. Yleensä aloitetaan selvittämällä, kuinka pitkälle reititys toimii: Onko vika verkossa vai operaattorin verkossa tai kenties syvemmällä internetissä. Selvitys tehdään `tracert`-komennolla:
+
+```C:\Users\samuel.nieminen>tracert www.raseko.fi
+
+Tracing route to fi-rantala.seravo.com [135.181.132.118]
+over a maximum of 30 hops:
+
+  1    <1 ms    <1 ms    <1 ms  192.168.231.1
+  2    <1 ms    <1 ms    <1 ms  192.168.66.1
+  3    16 ms     1 ms     1 ms  62-183-143-129.co.dnainternet.fi [62.183.143.129]
+  4     1 ms     1 ms     1 ms  rai1-sr21.net.dnaip.fi [62.78.100.209]
+  5     5 ms     4 ms     4 ms  dna.ficix1.ficix.fi [193.110.226.20]
+  6     7 ms     6 ms     7 ms  hetzner.ficix1.ficix.fi [193.110.226.44]
+```
