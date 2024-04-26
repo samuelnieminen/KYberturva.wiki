@@ -46,7 +46,8 @@ Vastaus saatiin oman nimipalvelimen välimuistista (non-autrhoritative asnwer). 
 ## Reititysongelmien selvittäminen
 Jos nimenselvityksessä ei ole ongelmia, lähdetään selvittämään, miksi yhteyttä ei voida muodostaa. Yleensä aloitetaan selvittämällä, kuinka pitkälle reititys toimii: Onko vika verkossa vai operaattorin verkossa tai kenties syvemmällä internetissä. Selvitys tehdään `tracert`-komennolla:
 
-```C:\Users\samuel.nieminen>tracert www.raseko.fi
+```
+C:\Users\samuel.nieminen>tracert www.raseko.fi
 
 Tracing route to fi-rantala.seravo.com [135.181.132.118]
 over a maximum of 30 hops:
