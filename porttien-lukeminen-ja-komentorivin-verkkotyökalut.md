@@ -60,4 +60,6 @@ over a maximum of 30 hops:
   6     7 ms     6 ms     7 ms  hetzner.ficix1.ficix.fi [193.110.226.44]
 ```
 
-Taulukosta nähdään, että liikenne menee omalta reitittimeltä eli oletusyhdyskäytävältä (`192.168.231.1`) toiselle intranet-osoitteella varustetulle reitittimelle `192.168.66.1`ja sieltä operaattorin (DNA) reitittimelle. Reitittimet, joiden nimessä on `ficix.fi`ovat eri operaattoreiden verkkoja yhdistäviä reitittimiä. FICIX on lyhenne sanoista **Finish Comercial Internet Exchange**
+Taulukosta nähdään, että liikenne menee omalta reitittimeltä eli oletusyhdyskäytävältä (`192.168.231.1`) toiselle intranet-osoitteella varustetulle reitittimelle `192.168.66.1`ja sieltä operaattorin (DNA) reitittimelle. Reitittimet, joiden nimessä on `ficix.fi`ovat eri operaattoreiden verkkoja yhdistäviä reitittimiä. FICIX on lyhenne sanoista **Finnish Commercial Internet Exchange**
+
+Jos reititinselvitys katkeaa heti alkuunsa, vika on lähimmässä reitittimessä tai koneen IP-asetuksissa. Omat asetukset tarkistetaan `ipconfig`-komennolla. Jos reitittimen IP-osoite (default gateway) on oikein, selvitetään onko se käynnissä ja verkossa.Sen voi tehdä esim. PING-komennolla. Jos kaapeli on irti tai reititin ei ile päällä sen ;AC-osoitetta ei löydy ARP-välimuistista. ASian voi tarkistaa `arp -a`-komennolla:
