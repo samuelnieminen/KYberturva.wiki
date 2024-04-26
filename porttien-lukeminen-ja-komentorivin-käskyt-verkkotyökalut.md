@@ -21,7 +21,7 @@ tästä syystä nat-palvelua käytettäessä vastausta ei välttämättä saada,
 
 
 ## nslookup
-Ottaa yhteyden määriteltyyn nimipalvelimeen. Seuraavassa esimerkissä kysytääb Rasekon web-palvelimen tietoja:
+Ottaa yhteyden määriteltyyn nimipalvelimeen. Seuraavassa esimerkissä kysytään Rasekon web-palvelimen tietoja:
 
 ```
 C:\Users\samuel.nieminen>nslookup
